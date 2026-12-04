@@ -1,0 +1,369 @@
+{
+  "benchmark_value_x0": 11.184057184757435,
+  "initial_q": 0,
+  "initial_policies": "R everywhere; epsilon runs add exploration from their first action",
+  "tie_rule": "Retain current greedy action within 1e-12 of maximum; otherwise first maximizing menu index",
+  "exploring_start_distribution": "Uniform over all 110 feasible state-action pairs",
+  "checkpoints": [
+    100,
+    500,
+    2000,
+    10000,
+    30000,
+    60000
+  ],
+  "training_episodes_per_run": 60000,
+  "test_episodes_per_policy": 10000,
+  "pilot": {
+    "policy": "Pilot: R everywhere",
+    "epsilon": 0,
+    "N": 1000,
+    "seed": 20261130,
+    "lower_fraction": 0.118,
+    "upper_fraction": 0.882,
+    "mean_weeks": 15.255,
+    "mean_weeks_se": 0.24260427001978313,
+    "exit_fraction_se": 0.01020176455325254,
+    "max_weeks": 52,
+    "exact_absorption_check": {
+      "lower": 0.11548309264681922,
+      "upper": 0.8845169073531848,
+      "weeks": 15.554492045352047
+    }
+  },
+  "runs": [
+    {
+      "method": "ES",
+      "epsilon": 0.0,
+      "seed": 20261201,
+      "episodes": 60000,
+      "total_weeks": 1314591,
+      "mean_training_weeks": 21.90985,
+      "maximum_training_weeks": 134,
+      "elapsed_seconds": 4.984750200000235,
+      "checkpoints": [
+        {
+          "method": "ES",
+          "epsilon": 0.0,
+          "seed": 20261201,
+          "episodes": 100,
+          "value_x0": 7.386950415265503,
+          "gap": 3.7971067694919327,
+          "greedy_x0": "R"
+        },
+        {
+          "method": "ES",
+          "epsilon": 0.0,
+          "seed": 20261201,
+          "episodes": 500,
+          "value_x0": 9.443935980232373,
+          "gap": 1.740121204525062,
+          "greedy_x0": "M"
+        },
+        {
+          "method": "ES",
+          "epsilon": 0.0,
+          "seed": 20261201,
+          "episodes": 2000,
+          "value_x0": 10.403867850943834,
+          "gap": 0.7801893338136008,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "ES",
+          "epsilon": 0.0,
+          "seed": 20261201,
+          "episodes": 10000,
+          "value_x0": 10.390085018374853,
+          "gap": 0.7939721663825825,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "ES",
+          "epsilon": 0.0,
+          "seed": 20261201,
+          "episodes": 30000,
+          "value_x0": 10.725275971893259,
+          "gap": 0.45878121286417617,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "ES",
+          "epsilon": 0.0,
+          "seed": 20261201,
+          "episodes": 60000,
+          "value_x0": 10.796195869920522,
+          "gap": 0.387861314836913,
+          "greedy_x0": "S"
+        }
+      ],
+      "final_choices": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "visited_feasible_pairs": 110
+    },
+    {
+      "method": "eps005",
+      "epsilon": 0.05,
+      "seed": 20261202,
+      "episodes": 60000,
+      "total_weeks": 2351366,
+      "mean_training_weeks": 39.189433333333334,
+      "maximum_training_weeks": 145,
+      "elapsed_seconds": 7.906804700000066,
+      "checkpoints": [
+        {
+          "method": "eps005",
+          "epsilon": 0.05,
+          "seed": 20261202,
+          "episodes": 100,
+          "value_x0": 7.667400585325048,
+          "gap": 3.5166565994323875,
+          "greedy_x0": "R"
+        },
+        {
+          "method": "eps005",
+          "epsilon": 0.05,
+          "seed": 20261202,
+          "episodes": 500,
+          "value_x0": 9.485018172456074,
+          "gap": 1.6990390123013608,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "eps005",
+          "epsilon": 0.05,
+          "seed": 20261202,
+          "episodes": 2000,
+          "value_x0": 10.078319567011699,
+          "gap": 1.1057376177457368,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "eps005",
+          "epsilon": 0.05,
+          "seed": 20261202,
+          "episodes": 10000,
+          "value_x0": 10.409807216806337,
+          "gap": 0.7742499679510981,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "eps005",
+          "epsilon": 0.05,
+          "seed": 20261202,
+          "episodes": 30000,
+          "value_x0": 10.745217900335618,
+          "gap": 0.4388392844218174,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "eps005",
+          "epsilon": 0.05,
+          "seed": 20261202,
+          "episodes": 60000,
+          "value_x0": 10.745217900335618,
+          "gap": 0.4388392844218174,
+          "greedy_x0": "S"
+        }
+      ],
+      "final_choices": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "visited_feasible_pairs": 110
+    },
+    {
+      "method": "eps020",
+      "epsilon": 0.2,
+      "seed": 20261203,
+      "episodes": 60000,
+      "total_weeks": 2240902,
+      "mean_training_weeks": 37.348366666666664,
+      "maximum_training_weeks": 144,
+      "elapsed_seconds": 8.727998999999727,
+      "checkpoints": [
+        {
+          "method": "eps020",
+          "epsilon": 0.2,
+          "seed": 20261203,
+          "episodes": 100,
+          "value_x0": 9.083237917393904,
+          "gap": 2.1008192673635318,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "eps020",
+          "epsilon": 0.2,
+          "seed": 20261203,
+          "episodes": 500,
+          "value_x0": 9.645654653306156,
+          "gap": 1.538402531451279,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "eps020",
+          "epsilon": 0.2,
+          "seed": 20261203,
+          "episodes": 2000,
+          "value_x0": 10.263812548788648,
+          "gap": 0.9202446359687873,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "eps020",
+          "epsilon": 0.2,
+          "seed": 20261203,
+          "episodes": 10000,
+          "value_x0": 10.317011262756363,
+          "gap": 0.867045922001072,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "eps020",
+          "epsilon": 0.2,
+          "seed": 20261203,
+          "episodes": 30000,
+          "value_x0": 10.317011262756363,
+          "gap": 0.867045922001072,
+          "greedy_x0": "S"
+        },
+        {
+          "method": "eps020",
+          "epsilon": 0.2,
+          "seed": 20261203,
+          "episodes": 60000,
+          "value_x0": 10.317011262756363,
+          "gap": 0.867045922001072,
+          "greedy_x0": "S"
+        }
+      ],
+      "final_choices": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "visited_feasible_pairs": 110
+    }
+  ],
+  "tests": [
+    {
+      "policy": "ES",
+      "epsilon": 0.0,
+      "N": 10000,
+      "seed": 20261211,
+      "lower_fraction": 0.0034,
+      "upper_fraction": 0.9966,
+      "mean_weeks": 40.2689,
+      "mean_weeks_se": 0.13549300762220703,
+      "exit_fraction_se": 0.0005821030836544331,
+      "max_weeks": 131,
+      "exact_absorption_check": {
+        "lower": 0.0036643365420758554,
+        "upper": 0.9963356634579424,
+        "weeks": 40.2273535182723
+      }
+    },
+    {
+      "policy": "eps020",
+      "epsilon": 0.2,
+      "N": 10000,
+      "seed": 20261212,
+      "lower_fraction": 0.0053,
+      "upper_fraction": 0.9947,
+      "mean_weeks": 37.8141,
+      "mean_weeks_se": 0.13634380470820165,
+      "exit_fraction_se": 0.0007260791967822794,
+      "max_weeks": 117,
+      "exact_absorption_check": {
+        "lower": 0.005501648666323067,
+        "upper": 0.9944983513336958,
+        "weeks": 37.63324639806336
+      }
+    }
+  ]
+}

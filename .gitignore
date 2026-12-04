@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.aux
+*.log
+*.out
+*.synctex.gz
+report_build/

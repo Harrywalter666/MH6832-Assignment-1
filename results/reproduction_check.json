@@ -1,0 +1,17 @@
+{
+  "clean_directory_run": true,
+  "all_source_data_and_pngs_identical": true,
+  "checks": {
+    "results/figure1.csv": true,
+    "results/figure2.csv": true,
+    "results/figure3.csv": true,
+    "results/table1.csv": true,
+    "results/table2.csv": true,
+    "results/test_ES_episodes.csv": true,
+    "results/test_eps020_episodes.csv": true,
+    "figures/value_iteration.png": true,
+    "figures/policy_iteration.png": true,
+    "figures/exploration_sensitivity.png": true
+  },
+  "python": "3.13.3"
+}
