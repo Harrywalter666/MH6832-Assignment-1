@@ -1,0 +1,126 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\definecolor{headingblue}{HTML}{174778}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={MH6832 Assignment 1: Portfolio optimization in a binomial market (Report)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\sectiontitle}[1]{\par\addvspace{8pt}{\large\bfseries #1}\par\nobreak}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries [MH6832] Reinforcement Learning for Finance}\par
+  {\Large\bfseries\color{headingblue}Assignment 1: Portfolio optimization in a binomial market}\par
+  Individual assignment report
+\end{center}
+\textbf{Full name}\quad Wu Mengze\hfill
+\textbf{Matriculation number}\quad G2603198C
+
+\sectiontitle{Market and wealth grid}
+I use a synthetic market with $d=10$, $P_{i,0}=100$, independent stock/week returns
+$r_i^+=0.20$, $r_i^-=-0.10$ and distinct $p_i=0.40+0.02(i-1)$, $i=1,\ldots,10$.
+The common parameters are $L=20$, $x_0=25$, $H=50$, $G=\{20,21,\ldots,49\}$,
+$\alpha=0.03$ and $\gamma=0.95$.
+The menu, in dollars, is $S=(2,\ldots,2)$; $M=10e_9+10e_{10}$;
+$R=20e_{10}$; $B=(4,\ldots,4)$; $F=40e_{10}$, where $e_i$ is a unit vector.
+The first three cost 20 and are feasible throughout; $B,F$ require wealth at least 40.
+Ten stocks and 30 grid states keep exact enumeration of $2^{10}=1024$ weekly outcomes tractable.
+
+At $x_0$, $R$ has higher mean profit than $S$ (1.48 versus 0.94 dollars) and higher
+variance (8.76960 versus 0.88776 dollars$^2$): concentration raises expected return and risk.
+Seven stock-10 up weeks under $R$ take $25$ to $53$, with probability $0.58^7>0$.
+I compute $U_\alpha(Y)=1-e^{-\alpha Y}$ before projecting $Y$ down to the grid,
+include the exit trade's reward and set terminal continuation values to zero.
+Projected wealth is the full next budget; idle cash earns zero interest.
+
+\sectiontitle{Task 1. Value iteration}
+Starting from $v_0=0$, synchronous sweeps stop at
+$\|v_{k+1}-v_k\|_\infty\le\eta=10^{-10}$, after 181 sweeps.
+\begin{center}
+\includegraphics[width=.82\linewidth]{figures/value_iteration.pdf}
+\end{center}
+\textbf{Figure 1.} Value at $x_0$ versus sweep $k$.
+Final $v(x_0)=11.1840571844$; greedy portfolio $S$.
+
+\sectiontitle{Task 2. Policy iteration}
+The initial policy is $R$ at every state. Evaluation solves
+$(I-\gamma P_\pi)v=r_\pi$ using the known law; the maximum evaluation residual is
+$3.55\times10^{-15}$. Improvement retains the current action within a $10^{-12}$ tie tolerance.
+\begin{center}
+\includegraphics[width=.82\linewidth]{figures/policy_iteration.pdf}
+\end{center}
+\textbf{Figure 2.} Values by policy round ($j=0$: initial policy).
+After 3 improvements, $v^*(x_0)=11.1840571848$.
+
+\textbf{Table 1.} Portfolio choices at selected wealth levels.
+\begin{center}
+\begin{tabular}{@{}rccc@{}}\toprule
+Wealth & Initial & First improvement & Final\\\midrule
+20 & R & M & M \\
+25 & R & S & S \\
+49 & R & F & F \\
+\bottomrule\end{tabular}
+\end{center}
+Tasks 1--2 agree within $10^{-8}$ (maximum difference $5.71\times10^{-10}$ over $G$),
+with identical final portfolios and no tie-related differences. Task 2 supplies the $v^*$ benchmark.
+
+\newpage
+\sectiontitle{Task 3. First-visit Monte Carlo control}
+I train one exploring-starts (ES) run and two on-policy runs with fixed
+$\varepsilon=0.05,0.20$, each for 60,000 episodes.
+Each run starts with its own $\hat q_0=0$ and greedy choice $R$ at every state;
+the on-policy runs include exploration from their first action.
+Ties within $10^{-12}$ retain the current greedy action; otherwise the first
+maximizer in menu order $(S,M,R,B,F)$ is used. Unvisited states retain their policy.
+ES starts uniformly over all 110 feasible state--action pairs, then follows its
+current deterministic policy. The on-policy runs start at $x_0$ and select actions with
+$(1-\varepsilon)\mathbf{1}\{a=g(x)\}+\varepsilon/|A(x)|$.
+After each complete episode, I update the sample-mean return from the first visit
+to each $(x,a)$, then improve the visited states.
+
+The training seeds, in ES/0.05/0.20 order, are 20261201/20261202/20261203;
+each seed spawns separate action and market RNG streams.
+A 1,000-episode pilot of $R$ (seed 20261130) gave mean duration
+15.26 weeks and maximum 52.
+No episodes are truncated; the longest observed training episode was 145 weeks.
+Consecutive all-down weeks strictly lower the grid state and force exit.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{figures/exploration_sensitivity.pdf}
+\end{center}
+\textbf{Figure 3.} Exact frozen-policy gaps at $n=100,500,2000,10000,30000,60000$ (logarithmic horizontal axis).
+ES is evaluated greedily; both on-policy runs retain their exploration probabilities.
+First-to-last checkpoint greedy portfolios at $x_0$: ES: $R\to S$; $\varepsilon=0.05$: $R\to S$; $\varepsilon=0.20$: $S\to S$.
+Lines connect measured checkpoints without smoothing; each curve represents one seeded run.
+
+In ES/0.05/0.20 order, gaps fall from 3.797, 3.517, 2.101 to 0.388, 0.439, 0.867.
+ES briefly worsens between 2,000 and 10,000 episodes; sample-mean MC control need not
+improve monotonically. More training reduces the gaps overall, but the fixed-exploration
+curves plateau over the last checkpoints. The $0.20$ run retains a larger final gap
+than the $0.05$ run: continuing exploration changes the evaluated policy, while finite-sample
+greedy errors can also contribute. These single runs do not establish an ordering for all seeds.
+
+\textbf{Table 2.} Fresh exit tests from $x_0$, $N=10,000$ complete episodes per final policy.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Policy & Fraction $Y_\tau<L$ & Fraction $Y_\tau\ge H$ & Mean $\tau$ (weeks)\\\midrule
+ES greedy & 0.0034 & 0.9966 & 40.2689 \\
+$\varepsilon$-greedy ($\varepsilon=0.20$) & 0.0053 & 0.9947 & 37.8141 \\
+\bottomrule\end{tabular}
+\end{center}
+Test seeds are 20261211 (ES) and 20261212 ($\varepsilon=0.20$), separate from training.
+The Monte Carlo standard errors of mean duration are 0.135 and 0.136 weeks.
+Both final greedy choices at $x_0$ are $S$: diversification lowers profit variance
+relative to $R$. Under $\varepsilon=0.20$, the first-action probability of $S$ is
+$0.8+0.2/3=0.8667$, versus one under ES; riskier $M,R$ are still taken with probability
+$0.2/3$ each. The tested exploratory policy has a higher lower-exit fraction and
+shorter mean duration. Choices at other states also differ, so these outcomes do not
+isolate exploration alone. Faster upper exit need not maximize accumulated discounted
+weekly utility: a longer sequence of positive rewards can be more valuable.
+
+\sectiontitle{Remark}
+None.
+\end{document}
